@@ -27,3 +27,13 @@ https://getbootstrap.com/
 Citation #4: 
 Fontawesome free icons used from https://www.npmjs.com/package/@fortawesome/fontawesome-free
 
+Citation #5: 
+Using requireAuth() as a middleware argument to protect certain functions like create, edit, and delete
+Adapted from Clerk.com: https://clerk.com/docs/reference/express/require-auth
+
+Code from Clerk.com that was used for inspiration
+// Apply middleware to a specific route
+// Redirects to the homepage if the user is not authenticated
+app.get('/protected', requireAuth(), (req, res) => {
+  res.send('This is a protected route.')
+})
