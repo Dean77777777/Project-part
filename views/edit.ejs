@@ -7,11 +7,10 @@
         <div class="offset-md-3 col-md-6 text-center">
             <img src="/stylesheets/Images/image.jpg" class="mx-auto d-block">
             <!--Redirects users back to lost item logs -> /items (list.ejs)-->
-            <a href="/items" class="btn btn-primary" role="button"> <i class="fas fa-arrow-left"></i> Back to Lost Items</a>
         </div>
       </div>
-            <h1>Edit Lost Item Report</h1> <!--New header to establish difference from create page-->
-            <form class="form" method="post">
+            <form class="form-createedit" method="post">
+                 <h1>Edit Lost Item Report</h1> <!--New header to establish difference from create page-->
                 <!--New property "value" to populate the current value associated with the object, for simple and quick editing-->
                 <div class="form-group">
                     <label for="nameTextField">Your Name</label>
@@ -62,10 +61,10 @@
                     required>
                 </div>
                 <!--Changed text on submit button to "Update"-->
-                <button class="btn btn-primary" type="submit">
+                <button class="btn btn-primary btn-update" type="submit">
                     <i class="fas fa-edit"></i> Update
                 </button>
-                <a href="/items" class="btn btn-warning">
+                <a href="/items" class="btn btn-warning btn-cancel">
                     <i class="fas fa-undo"></i>Cancel
                 </a>
             </form>

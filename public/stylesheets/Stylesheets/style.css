@@ -20,6 +20,8 @@ img{
   --bs-table-bg: #bfdbe0;
   --bs-table-hover-bg: turquoise;
   border-color: rgb(47, 167, 155);
+  max-width: 60%;
+  margin: 0 auto;
 }
 
 .btn-edit{
@@ -46,7 +48,7 @@ img{
 
 .btn-report{
     background-color: #1ac7db;
-    border-color: #1ac7db;   
+    border-color: #1ac7db;
 }
 
 .btn-report:hover{
@@ -55,10 +57,12 @@ img{
     font-weight: bold;
 }
 
-form{
+.form-createedit{
     background-color: #1ac7db;
     padding: 30px;
     border-radius: 10px;
+    max-width: 60%;
+    margin: 0 auto;
 }
 
 .btn-return{
@@ -86,11 +90,25 @@ form{
 .btn-cancel{
     background-color: #f5a623;
     border-color: #f5a623;
-    margin: 10px;
 }
 
 .btn-cancel:hover{
     background-color: #d97706;
     border-color: #d97706;
     font-weight: bold;
+}
+
+.btn-update{
+    background-color: teal;
+    border-color: teal;
+}
+
+.btn-update:hover{
+    background-color: turquoise;
+    border-color: turquoise;
+    font-weight: bold;
+}
+
+.btn-primary{
+    margin: 10px;
 }
