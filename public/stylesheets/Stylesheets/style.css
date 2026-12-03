@@ -54,3 +54,43 @@ img{
     border-color: teal;
     font-weight: bold;
 }
+
+form{
+    background-color: #1ac7db;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.btn-return{
+    background-color: teal;
+    border-color: teal;
+}
+
+.btn-return:hover{
+    background-color: turquoise;
+    border-color: turquoise;
+    font-weight: bold;
+}
+
+.btn-submit{
+    background-color: teal;
+    border-color: teal;
+}
+
+.btn-submit:hover{
+    background-color: turquoise;
+    border-color: turquoise;
+    font-weight: bold;
+}
+
+.btn-cancel{
+    background-color: #f5a623;
+    border-color: #f5a623;
+    margin: 10px;
+}
+
+.btn-cancel:hover{
+    background-color: #d97706;
+    border-color: #d97706;
+    font-weight: bold;
+}

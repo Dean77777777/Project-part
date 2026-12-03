@@ -2,15 +2,16 @@
 <%- include ('partials/header') %>
 
 <container class="row offset-md-3"></container>
-<div class="container mb-5 pb-5"> <!--Adds margins and padding to the bottom of the container div, Bootstrap styling-->
+<div class="container mb-5 pb-5 create-form"> <!--Adds margins and padding to the bottom of the container div, Bootstrap styling-->
     <div class="row mb-4">
         <div class="offset-md-3 col-md-6 text-center">
             <img src="/stylesheets/Images/image.jpg" class="mx-auto d-block"> 
-            <a href="/items" class="btn btn-primary" role="button"> <i class="fas fa-arrow-left"></i> Back to Lost Items</a>
+            <a href="/items" class="btn btn-primary btn-return" role="button"> <i class="fas fa-arrow-left"></i> Back to Lost Items</a>
         </div>
       </div>
-            <h1>Create A Lost Item</h1>
+            
             <form class="form" method="post"> <!--Creating the form that will be used to create lost item reports-->
+                <h1>Create A Lost Item</h1>
                 <div class="form-group"> <!--Using Bootstrap styling here as well -->
                     <label for="nameTextField">Your Name</label>
                     <input type="text" class="form-control" id="reportedBy"
@@ -48,11 +49,11 @@
                     name="contact" required>
                 </div>
                 <!--Submit and cancel buttons (Bootstrap)-->
-                <button class="btn btn-primary" type="submit">
+                <button class="btn btn-primary btn-submit" type="submit">
                     <!--Icons from fontawesome-free-->
                     <i class="fas fa-edit"></i> Submit
                 </button>
-                <a href="/home" class="btn btn-warning">
+                <a href="/home" class="btn btn-warning btn-cancel">
                     <i class="fas fa-undo"></i>Cancel
                 </a>
             </form>
