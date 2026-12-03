@@ -2,6 +2,14 @@ let express = require('express');
 let router = express.Router();
 let Item = require('../models/items');
 
+function requireAuth(req,res,next){
+    if(!req.isAuthenticated())
+    {
+        return res.redirect('/login');
+    }
+    next();
+}
+
 let mongoose = require('mongoose');
 
 // it is going to display all the lost items from Mongodb and sends them to your list.ejs page.

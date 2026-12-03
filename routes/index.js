@@ -101,9 +101,9 @@ router.get('/logout',(req,res,next)=>{
     {
       return next(err);
     }
-  })
   res.redirect('/');
-})
+});
+});
 
 
 module.exports = router;

@@ -4,8 +4,12 @@
 <img src="/stylesheets/Images/image.jpg" class="mx-auto d-block">
 <!--Using me-2 and ms-2 for spacing/formatting of the Home and Report buttons (Bootstrap)-->
 <a href="/home" class="btn btn-primary me-2 ms-2">Back to Home</a>
-<a href="/items/create" class="btn btn-primary" role="button">
-    <i class="fas fa-plus-circle"></i> Report Lost Item</a>
+
+<% if(typeof displayName == 'string' && displayName) { %>
+    <a href="/items/create" class="btn btn-primary" role="button">
+        <i class="fas fa-plus-circle"></i> Report Lost Item</a>
+<% } %>
+
 <!--Centering the h1 text-->
 <div class="text-center">
 <h1>Lost Item Logs</h1>
@@ -34,11 +38,16 @@
           <!--This line converts the date input to a readable format-->
           <td class="text-center col-1"><%= Itemlist[count].date.toISOString().split('T')[0] %></td>
           <td class="text-center col-2"><%= Itemlist[count].contact %></td>
+          <% if(typeof displayName == 'string' && displayName) { %>
           <td class="text-center col-1">
             <a href="/items/edit/<%= Itemlist[count]._id %>" class="btn btn-primary btn-sm"><i class="fas fa-pencil-alt"></i> Edit</a></td>
-          <td class="text-center col-1">
-            <a href="/items/delete/<%= Itemlist[count]._id %>" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i> Delete</a>
+          <% } %>
+
+          <% if(typeof displayName == 'string' && displayName) { %>
+            <td class="text-center col-1">
+            <a href="/items/delete/<%= Itemlist[count]._id %>" class="btn btn-danger btn-sm"  onclick="return confirm('Are you sure you want to mark this item as Found? This will remove the report from the database.')"><i class="fas fa-trash-alt"></i> Delete</a>
           </td>
+          <% } %>
         </tr>
       <%} %>
     </table>
