@@ -15,7 +15,7 @@ mongoose.connect(process.env.MONGODB_URI)
 
 Citation #2:
 Stack Overflow code for converting date input to a formatted string (implemented on edit.ejs and list.ejs): 
-https://stackoverflow.com/questions/28729634/set-values-in-input-type-date-and-time-in-javascript/58252034?utm_source=chatgpt.com
+https://stackoverflow.com/questions/28729634/set-values-in-input-type-date-and-time-in-javascript/58252034?
 
 EXAMPLE CODE FROM STACK OVERFLOW: 
 let dateInputFormatted = tmp.toISOString().split('T')[0];

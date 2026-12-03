@@ -15,6 +15,19 @@ mongoose.connection.on("error", (err) => {
   console.log("MongoDB Error:", err);
 });
 
+
+let passport = require('passport');
+let passportLocal = require('passport-local');
+let cors = require('cors');
+let localStrategy = passportLocal.Strategy;
+let session = require('express-session');
+let flash=require('connect-flash');
+
+let userModel = require('./models/user');
+let User = userModel.User;
+
+
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -25,6 +38,27 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
 var app = express();
+
+// use cors???
+
+
+// serialize and deserialize the user information
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
+passport.use(User.createStrategy());
+
+app.use(session({
+  secret: "Somesecret", 
+  saveUninitialized: false,
+  resave:false
+}))
+
+// initialize the passport
+app.use(passport.initialize());
+app.use(passport.session());
+
+// initialize flash
+app.use(flash());
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
