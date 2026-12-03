@@ -27,7 +27,9 @@ router.get('/', async (req, res, next) => {
 });
 
 //create lost item logs
-router.get('/create', async(req, res, next)=>{
+//Passing "requireAuth" as a middleware function to the route handler for the GET request to "/create" ensures that only authenticated users can access the page for reporting lost items. If a user is not authenticated, they will be redirected to the login page. This helps protect the route and ensures that only logged-in users can create new lost item reports.
+//Check README for citation for passing requireAuth
+router.get('/create', requireAuth, async(req, res, next)=>{
     try{
         res.render('create', {
             title: 'Report Lost Item',
@@ -42,7 +44,7 @@ router.get('/create', async(req, res, next)=>{
 
 
 // Create a new lost item
-router.post('/create', async (req, res, next) => {
+router.post('/create', requireAuth, async (req, res, next) => {
     try {
         await Item.create({
             reportedBy: req.body.reportedBy,
@@ -59,7 +61,7 @@ router.post('/create', async (req, res, next) => {
     }
 });
 // deletes item if delete is clicked
-router.get('/delete/:id', async(req,res,next)=>{
+router.get('/delete/:id', requireAuth, async(req,res,next)=>{
     try{
         let id= req.params.id;
         Item.deleteOne({_id:id}).then(()=>{
@@ -76,7 +78,7 @@ router.get('/delete/:id', async(req,res,next)=>{
     }
 });
 // edit function 
-router.get('/edit/:id', async (req, res) => {
+router.get('/edit/:id', requireAuth, async (req, res) => {
     try {
         const item = await Item.findById(req.params.id);
 
@@ -92,7 +94,7 @@ router.get('/edit/:id', async (req, res) => {
 });
 
 
-router.post('/edit/:id', async (req, res) => {
+router.post('/edit/:id', requireAuth, async (req, res) => {
     try {
 
         await Item.findByIdAndUpdate(req.params.id, {
