@@ -1,25 +1,19 @@
-<<<<<<< HEAD
+
 let express = require('express');
 let router = express.Router();
 let mongoose = require('mongoose');
 const passport = require('passport');
 let userModel = require('../models/user');
 let User = userModel.User;
-=======
-//loads express 
-var express = require('express');
-var router = express.Router();
->>>>>>> 425499925f39a37ed5e55ff4d8675b6c75d14ff4
 
-// GET home page. 
+/* GET home page. */
 router.get('/', function(req, res, next) {
   res.render('index', { title: 'Home' });
 });
-// Shows index.ejs
+
 router.get('/home', function(req, res, next) {
   res.render('index', { title: 'Home' });
 });
-<<<<<<< HEAD
 
 router.get('/login',(req,res,next) => {
     if(!req.user)
@@ -109,9 +103,4 @@ router.get('/logout',(req,res,next)=>{
 })
 
 
-
-
-=======
-// Makes the routes available to the app
->>>>>>> 425499925f39a37ed5e55ff4d8675b6c75d14ff4
 module.exports = router;
