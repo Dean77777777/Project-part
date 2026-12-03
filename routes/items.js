@@ -10,6 +10,7 @@ router.get('/', async (req, res, next) => {
         const Itemlist = await Item.find();
         res.render('list', {
             title: 'Lost Items',
+            displayName: req.user ? req.user.displayName:'',
             Itemlist: Itemlist
         });
     } catch (err) {
@@ -21,7 +22,8 @@ router.get('/', async (req, res, next) => {
 router.get('/create', async(req, res, next)=>{
     try{
         res.render('create', {
-            title: 'Report Lost Item'
+            title: 'Report Lost Item',
+            displayName: req.user ? req.user.displayName:''
         });
     }
     catch(err){
@@ -72,6 +74,7 @@ router.get('/edit/:id', async (req, res) => {
 
         res.render('edit', {
             title: 'Edit Lost Item',
+            displayName: req.user ? req.user.displayName:'',
             item: item
         });
     }
