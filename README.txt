@@ -37,3 +37,11 @@ Code from Clerk.com that was used for inspiration
 app.get('/protected', requireAuth(), (req, res) => {
   res.send('This is a protected route.')
 })
+
+Citation #6: 
+Stack Overflow code for prompting a confirm box when deleting: 
+https://stackoverflow.com/questions/9139075/how-to-show-a-confirm-message-before-delete
+
+onclick="return confirm('Are you sure you want to mark this item as Found? This will remove the item from the database.')">
+<i class="fas fa-check"></i> Found</a>
+

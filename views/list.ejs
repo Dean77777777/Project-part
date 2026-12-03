@@ -45,7 +45,7 @@
 
           <% if(typeof displayName == 'string' && displayName) { %>
             <td class="text-center col-1">
-            <a href="/items/delete/<%= Itemlist[count]._id %>" class="btn btn-danger btn-sm"  onclick="return confirm('Are you sure you want to mark this item as Found? This will remove the report from the database.')"><i class="fas fa-trash-alt"></i> Delete</a>
+            <a href="/items/delete/<%= Itemlist[count]._id %>" class="btn btn-danger btn-sm"  onclick="return confirm('Are you sure you want to mark this item as Found? This will remove the report from the database.')"><i class="fas fa-check"></i> Found</a>
           </td>
           <% } %>
         </tr>
