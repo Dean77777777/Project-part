@@ -7,4 +7,37 @@ img{
     margin: 10px;
     }
 
-    
+/*Table header cells: teal background and white text*/
+.table th{
+  background-color: teal;
+  color: white;
+  border-color: turquoise;
+}
+
+/* table properties from Bootstrap 6.0 Documentation*/
+/* changing table coloring using --bs-table-bg and --bs-table-hover-bg*/
+.table{
+  --bs-table-bg: #FFF7F2;
+  --bs-table-hover-bg: turquoise;
+  border-color: black;
+}
+
+.btn-edit{
+    background-color: #789df5; 
+    border-color: #789df5;
+}
+
+.btn-edit:hover{
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.btn-found{
+    background-color: #22b056; /* Green */
+    border-color: #22b056;
+}
+
+.btn-found:hover{
+    background-color: #166534;
+    border-color: #166534;
+}

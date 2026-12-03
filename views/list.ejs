@@ -2,8 +2,7 @@
 <%- include ('partials/header') %>
 
 <img src="/stylesheets/Images/image.jpg" class="mx-auto d-block">
-<!--Using me-2 and ms-2 for spacing/formatting of the Home and Report buttons (Bootstrap)-->
-<a href="/home" class="btn btn-primary me-2 ms-2">Back to Home</a>
+
 
 <% if(typeof displayName == 'string' && displayName) { %>
     <a href="/items/create" class="btn btn-primary" role="button">
@@ -16,6 +15,7 @@
 </div>
 <div class="container mb-5 pb-5">
 <!--Using Bootstrap tables, creates a table that populates all of the reported lost item logs-->
+
 <table class="table table-bordered table-striped table-hover">
     <!--Header Row-->
     <tr>
@@ -26,6 +26,9 @@
         <th class="col-2">Last seen</th>
         <th class="text-center col-1">Date</th>
         <th class="text-center col-2">Contact</th>
+        <% if(typeof displayName == 'string' && displayName) { %>
+          <th class="text-center col-1">Actions</th>
+        <% } %>
     </tr>
     <!--Iterates through the Itemlist and returns the corresponding information for each item-->
     <% for(let count=0;count<Itemlist.length;count++) { %>
@@ -40,16 +43,14 @@
           <td class="text-center col-2"><%= Itemlist[count].contact %></td>
           <% if(typeof displayName == 'string' && displayName) { %>
           <td class="text-center col-1">
-            <a href="/items/edit/<%= Itemlist[count]._id %>" class="btn btn-primary btn-sm"><i class="fas fa-pencil-alt"></i> Edit</a></td>
+            <a href="/items/edit/<%= Itemlist[count]._id %>" class="btn btn-primary btn-sm btn-edit"><i class="fas fa-pencil-alt"></i> Edit</a>
           <% } %>
-
-          <% if(typeof displayName == 'string' && displayName) { %>
-            <td class="text-center col-1">
-            <a href="/items/delete/<%= Itemlist[count]._id %>" class="btn btn-danger btn-sm"  onclick="return confirm('Are you sure you want to mark this item as Found? This will remove the report from the database.')"><i class="fas fa-check"></i> Found</a>
+            <a href="/items/delete/<%= Itemlist[count]._id %>" class="btn btn-primary btn-sm btn-found"  onclick="return confirm('Are you sure you want to mark this item as Found? This will remove the report from the database.')"><i class="fas fa-check"></i> Found</a>
           </td>
-          <% } %>
+          
         </tr>
       <%} %>
     </table>
+
 </div>
 <%- include ('partials/footer') %>
