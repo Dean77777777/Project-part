@@ -11,15 +11,15 @@ img{
 .table th{
   background-color: teal;
   color: white;
-  border-color: turquoise;
+  border-color: rgb(47, 167, 155);
 }
 
 /* table properties from Bootstrap 6.0 Documentation*/
 /* changing table coloring using --bs-table-bg and --bs-table-hover-bg*/
 .table{
-  --bs-table-bg: #FFF7F2;
+  --bs-table-bg: #bfdbe0;
   --bs-table-hover-bg: turquoise;
-  border-color: black;
+  border-color: rgb(47, 167, 155);
 }
 
 .btn-edit{
@@ -30,6 +30,7 @@ img{
 .btn-edit:hover{
     background-color: #1d4ed8;
     border-color: #1d4ed8;
+    font-weight: bold;
 }
 
 .btn-found{
@@ -40,4 +41,16 @@ img{
 .btn-found:hover{
     background-color: #166534;
     border-color: #166534;
+    font-weight: bold;
+}
+
+.btn-report{
+    background-color: #1ac7db;
+    border-color: #1ac7db;   
+}
+
+.btn-report:hover{
+    background-color: teal;
+    border-color: teal;
+    font-weight: bold;
 }
