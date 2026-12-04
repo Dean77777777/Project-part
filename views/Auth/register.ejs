@@ -6,10 +6,12 @@
             <%= message %>
         </div>
     <% } %>
+    
     <div class="row">
         <div class="offset-md-4 col-md-4">
-            <h1>Please Register</h1>
-            <form method="post" autocomplete="off">
+            
+            <form method="post" autocomplete="off" class="form-login">
+                <h1>Please Register</h1>
                 <fieldset class="form-group">
                     <!--username,password,displayName,email-->
                     <label for="username"></label>
@@ -34,6 +36,7 @@
                     placeholder="Enter the email"
                     id="email" required autofocus>
                 </fieldset>
+                <br></br>
                 <fieldset class="form-group">
                     <!--username,password,displayName,email-->
                     <label for="displayName">
@@ -42,11 +45,12 @@
                     placeholder="Enter the displayName"
                     id="displayName" required>
                 </fieldset>
+    
                 <fieldset class="form-group text-right">
-                    <input type="submit" class="btn btn-success"
+                    <input type="submit" class="btn btn-success btn-login"
                     value="Register">
                     <a href="/">
-                    <input type="button" class="btn btn-warning"
+                    <input type="button" class="btn btn-warning btn-cancel"
                     value="Cancel">
                     </a>
                     

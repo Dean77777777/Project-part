@@ -112,3 +112,25 @@ img{
 .btn-primary{
     margin: 10px;
 }
+
+.form-login{
+    background-color: #1ac7db;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 80%;
+    margin: 0 auto;
+    margin-top: 50px;
+}
+
+.btn-login{
+    background-color: teal;
+    border-color: teal;
+    margin: 10px;
+}
+
+.btn-login:hover{
+    background-color: turquoise;
+    border-color: turquoise;
+    font-weight: bold;
+}
+
