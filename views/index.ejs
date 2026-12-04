@@ -2,4 +2,57 @@
 
 <img src="/stylesheets/Images/image.jpg" class="mx-auto d-block">
 
+<div class="container">
+   <div class="card">
+    <!--Welcome card: heading, short tagline, and two buttons "view" and "add"-->
+        <div class="card-header">
+            <h1>Welcome to CampusFind</h1>
+        </div>
+  <div class="card-body card-welcome">
+    <h5 class="card-title">Lost something on campus? Find it with CampusFind.</h5>
+    <p class="card-text">Report and browse lost items - all in one place.</p>
+    <!--Link to the list page (read) an create form (Create)-->
+    <a href="/items" class="btn btn-primary btn-view">View Items</a>
+    <% if(typeof displayName == 'string' && displayName) { %>
+        <a href="/items/create" class="btn btn-primary btn-add">Report Lost Item</a>
+    <% } %>
+  </div>
+</div>
+
+<!--Centering the text-->
+<div class="text-center">
+<h2>Key features</h2>
+</div>
+
+<!--Key features cards-->
+<div class="features d-flex flex-wrap">
+
+<div class="card card-feature">
+  <div class="card-body text-center">
+    <i class="fa-solid fa-circle-plus"></i>
+    <h4 class="card-title">Report</h4>
+    <p class="card-text">Report an item you lost or found on campus.</p>
+  </div>
+</div>
+
+<div class="card card-feature">
+  <div class="card-body text-center">
+    <i class="fa-solid fa-calendar-days"></i>
+    <h4 class="card-title">Search</h4>
+    <p class="card-text">Find lost item reports from other users.</p>
+  </div>
+</div>
+
+<div class="card card-feature">
+  <div class="card-body text-center">
+    <i class="fa-solid fa-list-check"></i>
+    <h4 class="card-title">Reunite</h4>
+    <p class="card-text">Connect with others to return lost items.</p>
+  </div>
+</div>
+
+</div>
+</div>
+
+
 <%- include ('partials/footer') %>

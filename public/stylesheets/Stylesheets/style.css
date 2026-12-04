@@ -46,16 +46,6 @@ img{
     font-weight: bold;
 }
 
-.btn-report{
-    background-color: #1ac7db;
-    border-color: #1ac7db;
-}
-
-.btn-report:hover{
-    background-color: teal;
-    border-color: teal;
-    font-weight: bold;
-}
 
 .form-createedit{
     background-color: #1ac7db;
@@ -132,5 +122,36 @@ img{
     background-color: turquoise;
     border-color: turquoise;
     font-weight: bold;
+}
+
+.btn-view, .btn-add{
+    background-color: #1ac7db;
+    border-color: #1ac7db;
+    margin: 10px;
+}
+
+.btn-view:hover, .btn-add:hover{
+    background-color: teal;
+    border-color: teal;
+    font-weight: bold;
+}
+
+.card-header{
+    background-color: #1ac7db;
+    color: white;
+    padding-top: 20px;
+}
+
+.card-welcome{
+    max-width: 50%;
+}
+
+.card-feature{
+    background-color: #bfdbe0;
+    border-width: 5px;
+    border-radius: 20%;
+    border-color: turquoise;
+    margin:auto;
+    margin-bottom: 60px;
 }
 
