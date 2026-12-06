@@ -1,0 +1,71 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-4 offset-md-4">
+
+      <div class="card p-4">
+        <h2 class="text-center">Create Account</h2>
+
+
+        <div class="form-group mb-3">
+          <label>Full Name</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter your full name"
+            [(ngModel)]="user.fullName"
+            name="fullName"
+            required>
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Email</label>
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Enter your email"
+            [(ngModel)]="user.email"
+            name="email"
+            required>
+        </div>
+
+
+        <div class="form-group mb-3">
+          <label>Username</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Create a username"
+            [(ngModel)]="user.username"
+            name="username"
+            required>
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Password</label>
+          <input
+            type="password"
+            class="form-control"
+            placeholder="Create a password"
+            [(ngModel)]="user.password"
+            name="password"
+            required>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary w-100"
+          (click)="register()">
+          Register
+        </button>
+      </div>
+
+      <br>
+      <a routerLink="/login">Back to Login</a>
+      <br><br>
+      <a routerLink="/list-items">View Lost Items</a>
+
+    </div>
+  </div>
+</div>
+
+

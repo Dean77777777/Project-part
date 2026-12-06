@@ -1,0 +1,66 @@
+<img src="assets/image.jpg" class="mx-auto d-block">
+
+<br>
+
+<div class="container text-center">
+  <a routerLink="/create" class="btn btn-primary">
+    Report Lost Item
+  </a>
+</div>
+
+<br>
+
+<div class="text-center">
+  <h1>Lost Items</h1>
+</div>
+
+<div class="container">
+
+  <table class="table table-bordered table-striped">
+
+    <thead>
+      <tr>
+        <th>Reported By</th>
+        <th>Item Name</th>
+        <th>Description</th>
+        <th>Last Seen</th>
+        <th>Date</th>
+        <th>Contact</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let item of itemList">
+
+        <td>{{ item.reportedBy }}</td>
+        <td>{{ item.itemName }}</td>
+        <td>{{ item.description }}</td>
+        <td>{{ item.lastSeen }}</td>
+        <td>{{ item.date }}</td>
+        <td>{{ item.contact }}</td>
+
+        <td>
+
+          <a
+            [routerLink]="['/edit', item._id]"
+            class="btn btn-primary btn-sm">
+            Edit
+          </a>
+
+          <button
+            class="btn btn-success btn-sm"
+            (click)="foundItem(item._id)">
+            Found
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

@@ -1,0 +1,86 @@
+<div class="container mb-5 pb-5">
+  <div class="row mb-4">
+    <div class="offset-md-3 col-md-6 text-center">
+
+      <img src="assets/image.jpg" class="mx-auto d-block">
+
+      <form class="form-createedit">
+
+        <h1>Edit Lost Item Report</h1>
+
+        <div class="form-group">
+          <label>Your Name</label>
+          <input
+            type="text"
+            class="form-control"
+            name="reportedBy"
+            [(ngModel)]="item.reportedBy"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Item Name</label>
+          <input
+            type="text"
+            class="form-control"
+            name="itemName"
+            [(ngModel)]="item.itemName"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Item Description</label>
+          <textarea
+            class="form-control"
+            name="description"
+            [(ngModel)]="item.description"
+            required>
+          </textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Last Seen</label>
+          <input
+            type="text"
+            class="form-control"
+            name="lastSeen"
+            [(ngModel)]="item.lastSeen"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input
+            type="date"
+            class="form-control"
+            name="date"
+            [(ngModel)]="item.date"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            class="form-control"
+            name="contact"
+            [(ngModel)]="item.contact"
+            required>
+        </div>
+
+        <button
+          class="btn btn-primary btn-update"
+          type="submit">
+          Update
+        </button>
+
+        <a routerLink="/list-items"
+           class="btn btn-warning btn-cancel">
+           Cancel
+        </a>
+
+      </form>
+
+    </div>
+  </div>
+</div>

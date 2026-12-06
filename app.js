@@ -1,32 +1,27 @@
-//require .env configuration
-//Loads content from .env, which currently stores the MONGODB connection string
+// Loads content from .env, which stores the MONGODB_URI connection string
 require('dotenv').config();
-const mongoose = require('mongoose'); 
+const mongoose = require('mongoose');
 
-//Adapted from stack overflow, see README for details/link
-//Connects to the MongoDB cluster using the connection string in .env
+// Connects to the MongoDB Atlas cluster
 mongoose.connect(process.env.MONGODB_URI);
 
 mongoose.connection.on('connected', () => {
-    console.log('MongoDB Connected');
+  console.log('MongoDB Connected');
 });
 
-mongoose.connection.on("error", (err) => {
-  console.log("MongoDB Error:", err);
+mongoose.connection.on('error', (err) => {
+  console.log('MongoDB Error:', err);
 });
-
 
 let passport = require('passport');
 let passportLocal = require('passport-local');
 let cors = require('cors');
 let localStrategy = passportLocal.Strategy;
 let session = require('express-session');
-let flash=require('connect-flash');
+let flash = require('connect-flash');
 
 let userModel = require('./models/user');
 let User = userModel.User;
-
-
 
 var createError = require('http-errors');
 var express = require('express');
@@ -36,31 +31,42 @@ var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var itemsRouter = require('./routes/items');
 
 var app = express();
 
-// use cors???
+// Trust Render's HTTPS proxy so session cookies work across domains
+app.set('trust proxy', 1);
 
+// Allow Angular frontend to connect with credentials (cookies/sessions)
+// Later, add your deployed AWS/Vercel/Render frontend URL to this array as well!
+app.use(cors({
+  origin: ['http://localhost:4200'],
+  credentials: true
+}));
 
-// serialize and deserialize the user information
+// Serialize and deserialize user information for Passport
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 passport.use(User.createStrategy());
 
+// Configure Express session for cross-site cloud deployment
 app.use(session({
-  secret: "Somesecret", 
+  secret: 'Somesecret',
   saveUninitialized: false,
-  resave:false
-}))
+  resave: false,
+  cookie: {
+    sameSite: 'none',
+    secure: true
+  }
+}));
 
-// initialize the passport
+// Initialize Passport and Flash
 app.use(passport.initialize());
 app.use(passport.session());
-
-// initialize flash
 app.use(flash());
 
-// view engine setup
+// View engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
@@ -69,27 +75,23 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
-// bootstrap
 app.use(express.static(path.join(__dirname, 'node_modules')));
 
-var itemsRouter = require('./routes/items');
+// Mount API routes
 app.use('/', indexRouter);
 app.use('/items', itemsRouter);
 
-// catch 404 and forward to error handler
-app.use(function(req, res, next) {
+// Catch 404 and forward to error handler
+app.use(function (req, res, next) {
   next(createError(404));
 });
 
-// error handler
-app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
-
-  // render the error page
-  res.status(err.status || 500);
-  res.render('error');
+// JSON Error Handler (replaces res.render('error') for Angular API)
+app.use(function (err, req, res, next) {
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message
+  });
 });
 
 module.exports = app;
