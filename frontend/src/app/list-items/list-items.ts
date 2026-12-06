@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-list-items',
@@ -11,22 +11,24 @@ import { HttpClient } from '@angular/common/http';
 })
 export class Listitems implements OnInit {
 
-  // Change this URL to match your Express backend route
-  private apiUrl = 'https://infr3120-fall26-project.onrender.com/items';
+  private apiUrl = 'https://backend-1-xs0e.onrender.com/items';
   itemList: any[] = [];
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
 
-  // Runs automatically when the page loads
   ngOnInit(): void {
     this.getItems();
   }
-
-  // GET all lost items from the backend
+// must be logged in to view lost items
+  isLoggedIn(): boolean {
+  return localStorage.getItem('user') !== null;
+}
+// GET all lost items from MongoDB via Render
   getItems(): void {
-    this.http.get<any[]>(this.apiUrl).subscribe({
+    this.http.get<any[]>(this.apiUrl, { withCredentials: true }).subscribe({
       next: (data) => {
         this.itemList = data;
+        this.cdr.detectChanges(); // Forces the table to render the items immediately
       },
       error: (err) => console.error('Error loading items:', err)
     });
@@ -35,13 +37,17 @@ export class Listitems implements OnInit {
   // DELETE item when "Found" button is clicked
   foundItem(id: string): void {
     if (confirm('Are you sure this item was found?')) {
-      this.http.delete(`${this.apiUrl}/${id}`).subscribe({
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      const headers = new HttpHeaders({ 'x-user-id': user.id || '' });
+
+      this.http.delete(`${this.apiUrl}/delete/${id}`, { headers, withCredentials: true }).subscribe({
         next: () => {
-          // Removes the item from the table right away
           this.itemList = this.itemList.filter(item => item._id !== id);
+          this.cdr.detectChanges();
         },
         error: (err) => console.error('Error deleting item:', err)
       });
     }
   }
 }
+

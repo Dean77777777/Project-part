@@ -1,86 +1,87 @@
-<div class="container mb-5 pb-5">
+<div class="container mb-5 pb-5 create-form">
   <div class="row mb-4">
     <div class="offset-md-3 col-md-6 text-center">
-
-      <img src="assets/image.jpg" class="mx-auto d-block">
-
-      <form class="form-createedit">
-
-        <h1>Edit Lost Item Report</h1>
-
-        <div class="form-group">
-          <label>Your Name</label>
-          <input
-            type="text"
-            class="form-control"
-            name="reportedBy"
-            [(ngModel)]="item.reportedBy"
-            required>
-        </div>
-
-        <div class="form-group">
-          <label>Item Name</label>
-          <input
-            type="text"
-            class="form-control"
-            name="itemName"
-            [(ngModel)]="item.itemName"
-            required>
-        </div>
-
-        <div class="form-group">
-          <label>Item Description</label>
-          <textarea
-            class="form-control"
-            name="description"
-            [(ngModel)]="item.description"
-            required>
-          </textarea>
-        </div>
-
-        <div class="form-group">
-          <label>Last Seen</label>
-          <input
-            type="text"
-            class="form-control"
-            name="lastSeen"
-            [(ngModel)]="item.lastSeen"
-            required>
-        </div>
-
-        <div class="form-group">
-          <label>Date</label>
-          <input
-            type="date"
-            class="form-control"
-            name="date"
-            [(ngModel)]="item.date"
-            required>
-        </div>
-
-        <div class="form-group">
-          <label>Email</label>
-          <input
-            type="email"
-            class="form-control"
-            name="contact"
-            [(ngModel)]="item.contact"
-            required>
-        </div>
-
-        <button
-          class="btn btn-primary btn-update"
-          type="submit">
-          Update
-        </button>
-
-        <a routerLink="/list-items"
-           class="btn btn-warning btn-cancel">
-           Cancel
-        </a>
-
-      </form>
-
+      <img src="image.jpg" class="mx-auto d-block">
+      <a routerLink="/list-items" class="btn btn-primary btn-return" role="button">
+        Back to Lost Items
+      </a>
     </div>
   </div>
+
+  <form class="form form-createedit" (ngSubmit)="updateItem()">
+    <h1>Edit Lost Item</h1>
+
+    <div class="form-group mb-3">
+      <label for="reportedBy">Your Name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="reportedBy"
+        [(ngModel)]="item.reportedBy"
+        name="reportedBy"
+        required>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="itemName">Item Name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="itemName"
+        [(ngModel)]="item.itemName"
+        name="itemName"
+        required>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="description">Item Description</label>
+      <textarea
+        class="form-control"
+        id="description"
+        [(ngModel)]="item.description"
+        name="description"
+        required></textarea>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="lastSeen">Last Seen</label>
+      <input
+        type="text"
+        class="form-control"
+        id="lastSeen"
+        [(ngModel)]="item.lastSeen"
+        name="lastSeen"
+        required>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="date">Date</label>
+      <input
+        type="date"
+        class="form-control"
+        id="date"
+        [(ngModel)]="item.date"
+        name="date"
+        required>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="contact">Email</label>
+      <input
+        type="email"
+        class="form-control"
+        id="contact"
+        [(ngModel)]="item.contact"
+        name="contact"
+        required>
+    </div>
+
+    <button class="btn btn-primary btn-submit me-2" type="submit">
+      Update
+    </button>
+
+    <a routerLink="/list-items" class="btn btn-warning btn-cancel">
+      Cancel
+    </a>
+  </form>
 </div>

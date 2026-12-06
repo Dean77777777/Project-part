@@ -11,24 +11,33 @@ import { HttpClient } from '@angular/common/http';
 })
 export class RegisterComponent {
 
+  // Matches [(ngModel)] in register.html
   user = {
-    username: '',
     fullName: '',
     email: '',
+    username: '',
     password: ''
   };
 
   constructor(private http: HttpClient, private router: Router) {}
 
   register(): void {
+    // Map fullName -> displayName so Mongoose validation succeeds
+    const payload = {
+      username: this.user.username,
+      displayName: this.user.fullName,
+      email: this.user.email,
+      password: this.user.password
+    };
+
     this.http.post<any>(
-      'https://onrender.com',
-      this.user,
+      'https://backend-1-xs0e.onrender.com/register',
+      payload,
       { withCredentials: true }
     ).subscribe({
       next: (res) => {
         if (res.success) {
-          alert('Account Created! Please log in with your username.');
+          alert('Account Created!');
           this.router.navigate(['/login']);
         }
       },

@@ -25,7 +25,7 @@ export class App {
 
   // Logs the user out on both the Render backend and Angular frontend
   logout(): void {
-    this.http.get('https://infr3120-fall26-project.onrender.com/login', { withCredentials: true })
+    this.http.get('https://backend-1-xs0e.onrender.com/logout', { withCredentials: true })
       .subscribe({
         next: () => {
           localStorage.removeItem('user');

@@ -1,17 +1,20 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-edit-item',
   standalone: true,
   imports: [FormsModule, RouterLink],
-  templateUrl: './edit-item.html',
-  styleUrl: './edit-item.css'
+  templateUrl: './edit-item.html'
 })
 export class EditItemComponent implements OnInit {
 
-  // 1. Initialize 'item' with empty values so the HTML form doesn't crash on load
+  // Exact Render link for loading and updating a single lost item
+  private apiUrl = 'https://backend-1-xs0e.onrender.com/items/edit';
+  itemId: string = '';
+
   item: any = {
     reportedBy: '',
     itemName: '',
@@ -22,22 +25,33 @@ export class EditItemComponent implements OnInit {
   };
 
   constructor(
+    private http: HttpClient,
     private route: ActivatedRoute,
     private router: Router
-    // Inject your item service here, e.g., private itemService: ItemService
   ) {}
 
+  // Loads the item's existing details into the form when the Edit page opens
   ngOnInit(): void {
-    // 2. Grab the ':id' from the URL (matches 'edit/:id' in app.routes.ts)
-    const id = this.route.snapshot.paramMap.get('id');
+    this.itemId = this.route.snapshot.paramMap.get('id') || '';
 
-    // 3. Fetch the item from your backend and overwrite 'this.item'
-    if (id) {
-      // Example:
-      // this.itemService.getItemById(id).subscribe((data) => {
-      //   this.item = data;
-      // });
+    if (this.itemId) {
+      this.http.get<any>(`${this.apiUrl}/${this.itemId}`, { withCredentials: true }).subscribe({
+        next: (data) => {
+          this.item = data;
+        },
+        error: (err) => console.error('Error loading item:', err)
+      });
     }
+  }
+
+  // Saves the edited item when the Update button is clicked
+  updateItem(): void {
+    this.http.put(`${this.apiUrl}/${this.itemId}`, this.item, { withCredentials: true }).subscribe({
+      next: () => {
+        this.router.navigate(['/list-items']);
+      },
+      error: (err) => console.error('Error updating item:', err)
+    });
   }
 }
 

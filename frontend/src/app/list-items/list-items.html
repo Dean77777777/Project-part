@@ -1,13 +1,6 @@
 <img src="assets/image.jpg" class="mx-auto d-block">
 
 <br>
-
-<div class="container text-center">
-  <a routerLink="/create" class="btn btn-primary">
-    Report Lost Item
-  </a>
-</div>
-
 <br>
 
 <div class="text-center">
@@ -38,7 +31,7 @@
         <td>{{ item.itemName }}</td>
         <td>{{ item.description }}</td>
         <td>{{ item.lastSeen }}</td>
-        <td>{{ item.date }}</td>
+        <td>{{ item.date | date:'mediumDate':'UTC' }}</td>
         <td>{{ item.contact }}</td>
 
         <td>

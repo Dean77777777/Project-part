@@ -24,7 +24,7 @@ export class LoginComponent {
   // Runs when the Login form is submitted
   login(): void {
     this.http.post<any>(
-      'https://infr3120-fall26-project.onrender.com/login',
+      'https://backend-1-xs0e.onrender.com/login',
       this.user,
       { withCredentials: true }
     ).subscribe({

@@ -17,19 +17,7 @@
     <div class="collapse navbar-collapse" id="navbarDrawer">
       <ul class="navbar-nav ms-auto">
 
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/home" routerLinkActive="active">
-            Home
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/list-items" routerLinkActive="active">
-            Lost Items
-          </a>
-        </li>
-
-        <!-- Rubric: When NOT logged in, only show Login link in navbar -->
+        <!-- 1st Item: Login (when logged out) OR Logout (when logged in) -->
         @if (!isLoggedIn()) {
           <li class="nav-item">
             <a class="nav-link" routerLink="/login" routerLinkActive="active">
@@ -38,7 +26,6 @@
           </li>
         }
 
-        <!-- Rubric: When logged IN, show Logout link in navbar -->
         @if (isLoggedIn()) {
           <li class="nav-item">
             <a class="nav-link" style="cursor: pointer;" (click)="logout()">
@@ -47,10 +34,27 @@
           </li>
         }
 
+        <!-- 2nd Item: Lost Items -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/list-items" routerLinkActive="active">
+            Lost Items
+          </a>
+        </li>
+
+        <!-- 3rd Item: Report Lost Item (only shown when logged in) -->
+        @if (isLoggedIn()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/create" routerLinkActive="active">
+              Report Lost Item
+            </a>
+          </li>
+        }
+
       </ul>
     </div>
   </div>
 </nav>
+
 
 <!-- PAGE CONTENT LOADS HERE (Completely outside the navbar) -->
 <div class="container mt-4 mb-5 pb-5">
