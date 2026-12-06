@@ -2,7 +2,7 @@ let express = require('express');
 let router = express.Router();
 let mongoose = require('mongoose');
 const passport = require('passport');
-let userModel = require('../models/user');
+let userModel = require('../../models/user');
 let User = userModel.User;
 
 /* POST Login User (Returns JSON for Angular) */

@@ -1,6 +1,6 @@
 let express = require('express');
 let router = express.Router();
-let Item = require('../models/items');
+let Item = require('../../models/items');
 
 // Middleware to check if user is logged in before allowing Create, Edit, or Delete
 function requireAuth(req, res, next) {
