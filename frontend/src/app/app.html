@@ -35,12 +35,13 @@
         }
 
         <!-- 2nd Item: Lost Items -->
+       @if (isLoggedIn()){
         <li class="nav-item">
           <a class="nav-link" routerLink="/list-items" routerLinkActive="active">
             Lost Items
           </a>
         </li>
-
+}
         <!-- 3rd Item: Report Lost Item (only shown when logged in) -->
         @if (isLoggedIn()) {
           <li class="nav-item">
