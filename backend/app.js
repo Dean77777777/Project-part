@@ -96,7 +96,7 @@ app.use(function (err, req, res, next) {
 
 app.use(cors({
   origin: [
-    'http://localhost:4200',
+    'https://backend-1-xs0e.onrender.com',
     'https://project-part-eta.vercel.app'
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
