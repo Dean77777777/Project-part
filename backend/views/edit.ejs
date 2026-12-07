@@ -1,0 +1,74 @@
+<%- include ('partials/header') %>
+
+<!--Content very similar to create.ejs, with some small differences-->
+<container class="row offset-md-3"></container>
+<div class="container mb-5 pb-5">
+    <div class="row mb-4">
+        <div class="offset-md-3 col-md-6 text-center">
+            <img src="/stylesheets/Images/image.jpg" class="mx-auto d-block">
+      </div>
+            <form class="form-createedit" method="post">
+                 <h1>Edit Lost Item Report</h1> <!--New header to establish difference from create page-->
+                <!--New property "value" to populate the current value associated with the object, for simple and quick editing-->
+                <div class="form-group">
+                    <label for="nameTextField">Your Name</label>
+                    <input type="text" class="form-control" id="reportedBy"
+                    placeholder="Enter your name"
+                    name="reportedBy" 
+                    value="<%=item.reportedBy%>"
+                    required>
+                </div>
+                <div class="form-group">
+                    <label for="itemTextField">Item Name</label>
+                    <input type="text" class="form-control" id="itemName"
+                    placeholder="Enter the item name"
+                    name="itemName"
+                    value="<%=item.itemName%>"
+                    required>
+                </div>
+                <div class="form-group">
+                    <label for="descriptionTextField">Item Description</label>
+                    <textarea type="text" class="form-control" id="description"
+                    placeholder="Enter the item description"name="description"
+                    required><%=item.description%></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="lastSeenTextField">Last Seen</label>
+                    <input type="text" class="form-control" id="lastSeen"
+                    placeholder="Where was this item last seen?"
+                    name="lastSeen" 
+                    value="<%=item.lastSeen%>"
+                    required>
+                </div>
+                <div class="form-group">
+                    <label for="dateTextField">Date</label>
+                    <input type="date" class="form-control" id="date"
+                    placeholder="Enter today's date"
+                    name="date" 
+                    <%#Converts the date input to a string that is formatted like yyyy-mm-dd%>
+                    <%#Code adapted from Stack Overflow (see README for details and link)%>
+                    value="<%=item.date.toISOString().split('T')[0]%>"
+                    required>
+                </div>
+                <div class="form-group">
+                    <label for="contactTextField">Email</label>
+                    <input type="email" class="form-control" id="contact"
+                    placeholder="Enter your school email"
+                    name="contact" 
+                    value="<%=item.contact%>"
+                    required>
+                </div>
+                <!--Changed text on submit button to "Update"-->
+                <button class="btn btn-primary btn-update" type="submit">
+                    <i class="fas fa-edit"></i> Update
+                </button>
+                <a href="/items" class="btn btn-warning btn-cancel">
+                    <i class="fas fa-undo"></i>Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<%- include ('partials/footer') %>
